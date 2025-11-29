@@ -1,0 +1,34 @@
+services:
+  banco:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: meu_banco
+    networks:
+      - internalnetwork
+
+  cache:
+    image: redis:alpine
+    networks:
+      - internalnetwork
+
+  web:
+    build: .
+    ports: 
+      - "5000:5000"
+    depends_on:
+      - banco
+      - cache
+    environment:
+      - REDIS_HOST=cache
+      - POSTGRES_HOST=banco
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=meu_banco
+    networks:
+      - internalnetwork
+
+networks:
+  internalnetwork:
+    driver: bridge

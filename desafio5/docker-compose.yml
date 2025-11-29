@@ -1,0 +1,18 @@
+services:
+  orders:
+    build: ./orders
+    ports:
+     - 8000:8000
+  
+  users:
+    build: ./users
+    ports:
+     - 5000:5000
+
+  gateway:
+    build: ./gateway
+    ports:
+     - 3000:3000
+    depends_on:
+      - orders
+      - users

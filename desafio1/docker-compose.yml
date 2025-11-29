@@ -1,0 +1,17 @@
+services:
+  server:
+    image: nginx
+    ports:
+      - "8080:80"
+    networks:
+      - internalnetwork
+  cliente:
+    build: .
+    networks:
+      - internalnetwork
+    depends_on:
+      - server
+
+networks:
+  internalnetwork:
+    driver: bridge

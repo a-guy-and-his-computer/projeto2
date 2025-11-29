@@ -1,0 +1,5 @@
+services:
+  gerenciador-dados:
+    build: .
+    volumes:
+      - "./backup:/dados"
